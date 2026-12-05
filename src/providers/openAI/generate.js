@@ -9,12 +9,12 @@ export const generateOpenAIResponse = async function (prompt) {
     });
 
     // 2. Extract the generated text
-    const generatedText = response.output_text;
+    const generatedText_OpenAI = response.output_text;
 
     // 3. Return the standardized response
     return {
         provider: "openAI",
         model: response.model,
-        response: generatedText
+        response: generatedText_OpenAI
     };
 };
