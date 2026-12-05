@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { claudeClient } from './client.js';
 
 export const generateClaudeResponse = async function (prompt) {
