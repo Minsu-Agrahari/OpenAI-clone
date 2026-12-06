@@ -10,7 +10,7 @@ import {
     getRecentMessages
 } from '../../memory/index.js';
 
-export const orchestrator = async function (prompt) {
+export const orchestrator = async function (prompt , onChunk = () => {}) {
 
     // 0. Past converstation context
     const history = getRecentMessages(10);
@@ -33,7 +33,8 @@ export const orchestrator = async function (prompt) {
     const finalResponse = await judgeResponses(
         prompt,
         responses,
-        history
+        history,
+        onChunk
     );
 
     // 3. Return all execution data

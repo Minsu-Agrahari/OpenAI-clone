@@ -7,7 +7,7 @@ const JUDGE_PROMPT = fs.readFileSync(
     'utf-8'
 );
 
-export const judgeResponses = async function ( prompt, responses, history = [] ) {
+export const judgeResponses = async function ( prompt, responses, history = [], onChunk = () => {} ) {
 
     // 1. Prepare the judge input
     const judgeInput = JSON.stringify({
@@ -20,18 +20,36 @@ export const judgeResponses = async function ( prompt, responses, history = [] )
     });
 
     // 2. Make the Claude API request
-    const result = await claudeClient.messages.create({
+    // const result = await claudeClient.messages.create({
+    //     model: process.env.CLAUDE_MODEL,
+    //     max_tokens: 4096,
+    //     system: JUDGE_PROMPT,
+    //     messages: [
+    //         {
+    //             role: 'user',
+    //             content: judgeInput
+    //         }
+    //     ]
+    // });
+
+    const stream = claudeClient.messages.stream({
         model: process.env.CLAUDE_MODEL,
         max_tokens: 4096,
         system: JUDGE_PROMPT,
         messages: [
             {
-                role: 'user',
+                role: "user",
                 content: judgeInput
             }
         ]
     });
 
+    stream.on("text", (text) => {
+        onChunk(text);
+    });
+
+    const result = await stream.finalMessage();
+    
     // 3. Extract the final response
     const finalResponse = result.content
         .filter(block => block.type === 'text')

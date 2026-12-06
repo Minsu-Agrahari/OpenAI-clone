@@ -1,5 +1,5 @@
 import readline from 'node:readline/promises';
-import { setTimeout } from 'node:timers/promises';
+// import { setTimeout } from 'node:timers/promises';
 import { orchestrator } from './orchestrator/orchestrator.js';
 
 const terminal_rl = readline.createInterface({
@@ -21,12 +21,18 @@ while (true) {
 
     process.stdout.write('🤖 Bot:- ');
 
-    for (const char of result.finalResponse.response) {
-        process.stdout.write(char);
-        await setTimeout(100);
-    }
+    // for (const char of result.finalResponse.response) {
+    //     process.stdout.write(char);
+    //     await setTimeout(100);
+    // }
 
-    process.stdout.write('\n\n');
+    process.stdout.write("Bot:- ");
+
+    await orchestrator(prompt, (chunk) => {
+        process.stdout.write(chunk);
+    });
+
+    process.stdout.write("\n\n");
 }
 
 terminal_rl.close();
