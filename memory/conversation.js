@@ -2,6 +2,13 @@
 
 const MESSAGE_DB = [];
 
+// context window
+export const getRecentMessages = function (limit = 20) {
+    return structuredClone(
+        MESSAGE_DB.slice(-limit)
+    );
+};
+
 // Add a message to conversation history
 export const addMessage = function (role, content) {
 

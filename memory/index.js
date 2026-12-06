@@ -1,6 +1,7 @@
 export {
     addMessage,
     getMessages,
+    getRecentMessages,
     clearMessages
 } from './conversation.js';
 

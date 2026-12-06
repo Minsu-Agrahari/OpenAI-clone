@@ -6,13 +6,14 @@ import { judgeResponses } from '../judge/judge.js';
 import {
     addMessage,
     addExecution,
-    getMessages
+    // getMessages
+    getRecentMessages
 } from '../../memory/index.js';
 
 export const orchestrator = async function (prompt) {
 
     // 0. Past converstation context
-    const history = getMessages();
+    const history = getRecentMessages(10);
     const messages = [
         ...history,
         {
