@@ -1,18 +1,13 @@
 import 'dotenv/config';
 import { claudeClient } from './client.js';
 
-export const generateClaudeResponse = async function (prompt) {
+export const generateClaudeResponse = async function (messages) {
 
     // 1. Make an API request
     const response = await claudeClient.messages.create({
         model: process.env.CLAUDE_MODEL,
         max_tokens: 1024,
-        messages: [
-            {
-                role: 'user',
-                content: prompt
-            }
-        ]
+        messages
     });
 
     // 2. Extract the generated text

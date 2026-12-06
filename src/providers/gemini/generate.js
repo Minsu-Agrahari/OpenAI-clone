@@ -1,20 +1,35 @@
 import 'dotenv/config';
-import { geminiClient } from './client.js'
+import { geminiClient } from './client.js';
 
-export const generateGeminiResponse = async function (prompt) {
+export const generateGeminiResponse = async function (messages) {
 
-    // 1. Make API request
-    const response = await geminiClient.interactions.create ({
+    // 1. Convert messages into Interactions API format
+    const input = messages.map((message) => ({
+        type: message.role === "assistant"
+            ? "model_output"
+            : "user_input",
+
+        content: [
+            {
+                type: "text",
+                text: message.content
+            }
+        ]
+    }));
+
+    // 2. Make API request
+    const response = await geminiClient.interactions.create({
         model: process.env.GEMINI_MODEL,
-        input: prompt
-    })
+        input,
+        store: false
+    });
 
-    // 2. Extract the generated output
+    // 3. Extract the generated output
     const generatedText_Gemini = response.output_text;
 
-    // 3. Return the standardized response 
+    // 4. Return standardized response
     return {
-        provider: "Gemini",
+        provider: "gemini",
         model: response.model,
         response: generatedText_Gemini
     };

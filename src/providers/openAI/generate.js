@@ -1,12 +1,12 @@
 import 'dotenv/config';
 import { openAIClient } from './client.js';
 
-export const generateOpenAIResponse = async function (prompt) {
+export const generateOpenAIResponse = async function (messages) {
 
     // 1. Make an API request
     const response = await openAIClient.responses.create({
         model: process.env.OPENAI_MODEL,
-        input: prompt,
+        input: messages,
     });
 
     // 2. Extract the generated text

@@ -3,14 +3,15 @@ import fs from 'fs';
 import { claudeClient } from '../providers/claude/client.js';
 
 const JUDGE_PROMPT = fs.readFileSync(
-    '../../Prompts/JUDGE_PROMPT.md',
+    new URL('../../Prompts/JUDGE_PROMPT.md', import.meta.url),
     'utf-8'
 );
 
-export const judgeResponses = async function (prompt, responses) {
+export const judgeResponses = async function ( prompt, responses, history = [] ) {
 
     // 1. Prepare the judge input
     const judgeInput = JSON.stringify({
+        conversationHistory: history,
         userPrompt: prompt,
         candidates: responses.map((item, index) => ({
             id: `Response ${index + 1}`,
