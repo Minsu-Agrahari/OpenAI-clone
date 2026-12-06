@@ -2,5 +2,5 @@ import 'dotenv/config'
 import OpenAI from "openai";
 
 export const openAIClient = new OpenAI({
-    apiKey: process.env.OpenAI_API_KEY
+    apiKey: process.env.OPENAI_API_KEY
 });

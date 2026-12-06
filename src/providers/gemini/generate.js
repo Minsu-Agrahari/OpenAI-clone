@@ -4,7 +4,7 @@ export const generateGeminiResponse = async function (prompt) {
 
     // 1. Make API request
     const response = await geminiClient.interactions.create ({
-        model: "gemini-2.5-flash",
+        model: "gemini-4-hydrogen",
         input: prompt
     })
 
