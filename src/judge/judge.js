@@ -1,8 +1,9 @@
-import fs from 'node:fs';
+import 'dotenv/config';
+import fs from 'fs';
 import { claudeClient } from '../providers/claude/client.js';
 
 const JUDGE_PROMPT = fs.readFileSync(
-    new URL('../../Prompts/JUDGE_PROMPT.md', import.meta.url),
+    '../../Prompts/JUDGE_PROMPT.md',
     'utf-8'
 );
 

@@ -1,10 +1,11 @@
+import 'dotenv/config';
 import { geminiClient } from './client.js'
 
 export const generateGeminiResponse = async function (prompt) {
 
     // 1. Make API request
     const response = await geminiClient.interactions.create ({
-        model: "gemini-4-hydrogen",
+        model: process.env.GEMINI_MODEL,
         input: prompt
     })
 

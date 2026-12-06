@@ -10,5 +10,5 @@ console.log(openAIResponse);
 const geminiAIResponse = await generateGeminiResponse (prompt);
 console.log(geminiAIResponse);
 
-// const claudeAIResponse = await generateClaudeResponse (prompt);
-// console.log(claudeAIResponse);
+const claudeAIResponse = await generateClaudeResponse (prompt);
+console.log(claudeAIResponse);

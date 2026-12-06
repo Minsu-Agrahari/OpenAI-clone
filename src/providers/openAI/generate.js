@@ -1,10 +1,11 @@
+import 'dotenv/config';
 import { openAIClient } from './client.js';
 
 export const generateOpenAIResponse = async function (prompt) {
 
     // 1. Make an API request
     const response = await openAIClient.responses.create({
-        model: 'gpt-4o',
+        model: process.env.OPENAI_MODEL,
         input: prompt,
     });
 
