@@ -3,6 +3,7 @@ import { geminiClient } from './client.js';
 
 export const generateGeminiResponse = async function (messages) {
 
+    
     // 1. Convert messages into Interactions API format
     const input = messages.map((message) => ({
         type: message.role === "assistant"
